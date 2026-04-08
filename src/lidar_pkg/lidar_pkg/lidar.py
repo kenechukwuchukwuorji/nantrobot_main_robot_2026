@@ -22,18 +22,16 @@ class LidarNode(Node):
 
     def main_loop(self):
         max_range = 3.0   # The length of the playing board
-        no_fov_ranges = round(self.fov/(2*math.pi) * 720)
 
         if self.ranges == []:
             pass     
         else: 
-            fov_ranges = self.ranges[-int(no_fov_ranges/2): ] + self.ranges[0: int(no_fov_ranges/2 + 1)] # ranges from -pi/4 to pi/4
-        
-            for index, value in enumerate(fov_ranges):
+            ranges = self.ranges
+            for index, value in enumerate(ranges):
                 if value > max_range:
-                    fov_ranges[index] = max_range
+                    ranges[index] = max_range
 
-            closest_obstacle_dist = min(fov_ranges)
+            closest_obstacle_dist = min(ranges)
 
             if closest_obstacle_dist <= self.min_dist:
                 velocity = 0.0
